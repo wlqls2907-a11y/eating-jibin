@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3끼 식단 추천</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="taskbar">
+    <a href="#" class="tab active" data-view="main">오늘 식단</a>
+    <a href="#" class="tab" data-view="record">먹은 음식 기록</a>
+    <a href="#" class="tab" data-view="excluded">제외된 음식 목록</a>
+  </nav>
+
+  <main id="main-view" class="view active">
+    <h1>오늘의 식단 추천</h1>
+    <div class="meals">
+      <section class="meal-block" data-meal="아침">
+        <h2>아침</h2>
+        <p class="food-name" id="food-morning">-</p>
+        <div class="buttons">
+          <button type="button" class="btn btn-reroll" data-meal="아침">다시 추천받기</button>
+          <button type="button" class="btn btn-exclude" data-meal="아침">이 음식 다시 추천받지 않기</button>
+          <button type="button" class="btn btn-eaten" data-meal="아침">먹었음</button>
+        </div>
+        <p class="eaten-badge hidden" id="eaten-badge-morning">먹었음 ✓</p>
+      </section>
+      <section class="meal-block" data-meal="점심">
+        <h2>점심</h2>
+        <p class="food-name" id="food-lunch">-</p>
+        <div class="buttons">
+          <button type="button" class="btn btn-reroll" data-meal="점심">다시 추천받기</button>
+          <button type="button" class="btn btn-exclude" data-meal="점심">이 음식 다시 추천받지 않기</button>
+          <button type="button" class="btn btn-eaten" data-meal="점심">먹었음</button>
+        </div>
+        <p class="eaten-badge hidden" id="eaten-badge-lunch">먹었음 ✓</p>
+      </section>
+      <section class="meal-block" data-meal="저녁">
+        <h2>저녁</h2>
+        <p class="food-name" id="food-dinner">-</p>
+        <div class="buttons">
+          <button type="button" class="btn btn-reroll" data-meal="저녁">다시 추천받기</button>
+          <button type="button" class="btn btn-exclude" data-meal="저녁">이 음식 다시 추천받지 않기</button>
+          <button type="button" class="btn btn-eaten" data-meal="저녁">먹었음</button>
+        </div>
+        <p class="eaten-badge hidden" id="eaten-badge-dinner">먹었음 ✓</p>
+      </section>
+    </div>
+    <section class="map-section">
+      <h2 class="map-section-title">주변 찾기</h2>
+      <p class="view-desc">현재 위치와 추천 음식을 판매하는 주변 음식점, 편의점, 마트를 표시합니다.</p>
+      <div id="map-message" class="map-message hidden"></div>
+      <div id="map-container" class="map-container"></div>
+    </section>
+  </main>
+
+  <section id="record-view" class="view">
+    <h1>먹은 음식 기록</h1>
+    <div id="record-list" class="record-list">
+      <!-- eaten meals rendered by JS -->
+    </div>
+    <p id="record-empty" class="record-empty hidden">아직 먹은 음식 기록이 없습니다.</p>
+  </section>
+
+  <section id="excluded-view" class="view">
+    <h1>제외된 음식 목록</h1>
+    <p class="view-desc">다시 추천받지 않기로 한 음식입니다. 해제하면 추천에 다시 포함됩니다.</p>
+    <div id="excluded-list" class="excluded-list">
+      <!-- excluded foods rendered by JS -->
+    </div>
+    <p id="excluded-empty" class="record-empty hidden">제외된 음식이 없습니다.</p>
+  </section>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="map.js"></script>
+</body>
+</html>
